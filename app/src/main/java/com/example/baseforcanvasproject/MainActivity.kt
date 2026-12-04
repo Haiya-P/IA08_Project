@@ -62,11 +62,11 @@ fun DoodleApp() {
         Color.Black,
         Color.White,
         Color.Red,
-        Color(0xFFFF9800),
+        Color(0xFFFF8400),
         Color.Yellow,
         Color.Green,
-        Color(0xFF01A9F4),
-        Color(0xFF9800FF)
+        Color(0xFF00B0FF),
+        Color(0xFF6E00B9)
     )
     val brushWidth = with(LocalDensity.current) {
         brushSize.dp.toPx()
@@ -182,9 +182,13 @@ fun DoodleApp() {
                     brushSize = it
                     eraserEnabled = false
                 },
-                valueRange = 2f..40f
+                valueRange = 2f..40f,
+                colors = androidx.compose.material3.SliderDefaults.colors(
+                    thumbColor = Color.Black,
+                    activeTrackColor = Color.Black,
+                    inactiveTrackColor = Color.LightGray
+                )
             )
-
             Spacer(modifier = Modifier.height(8.dp))
 
             Text(
