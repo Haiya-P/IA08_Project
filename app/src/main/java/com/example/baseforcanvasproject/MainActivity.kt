@@ -76,9 +76,7 @@ fun DoodleApp() {
         color = Color(0xFFF3F4F6)
     ) {
         Column(
-            modifier = Modifier
-                .fillMaxSize()
-                .padding(12.dp)
+            modifier = Modifier.fillMaxSize().padding(12.dp)
         ) {
             Text(
                 text = "Doodle",
