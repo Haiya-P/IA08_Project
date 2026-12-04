@@ -58,7 +58,6 @@ fun DoodleApp() {
     var eraserEnabled by remember { mutableStateOf(false) }
     var activeColor by remember { mutableStateOf(Color.Black) }
     var activeWidth by remember { mutableFloatStateOf(8f) }
-
     val colors = listOf(
         Color.Black,
         Color.White,
@@ -131,7 +130,6 @@ fun DoodleApp() {
                                 onDragEnd = {
 
                                     if (currentPoints.isNotEmpty()) {
-
                                         strokes.add(
                                             DrawingStroke(
                                                 currentPoints.toList(),
@@ -193,9 +191,7 @@ fun DoodleApp() {
                 text = "Colors",
                 fontWeight = FontWeight.Bold
             )
-
             Spacer(modifier = Modifier.height(10.dp))
-
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
@@ -203,9 +199,7 @@ fun DoodleApp() {
                 horizontalArrangement = Arrangement.spacedBy(12.dp),
                 verticalAlignment = Alignment.CenterVertically
             ) {
-
                 colors.forEach { color ->
-
                     Box(
                         modifier = Modifier
                             .size(32.dp)
@@ -227,14 +221,12 @@ fun DoodleApp() {
                     )
                 }
             }
-
             Spacer(modifier = Modifier.height(16.dp))
 
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.spacedBy(12.dp)
             ) {
-
                 Box(
                     modifier = Modifier
                         .weight(1f)
@@ -259,7 +251,6 @@ fun DoodleApp() {
                         text = if (eraserEnabled) "Eraser On" else "Eraser"
                     )
                 }
-
                 Box(
                     modifier = Modifier
                         .weight(1f)
@@ -277,7 +268,6 @@ fun DoodleApp() {
                         .padding(12.dp),
                     contentAlignment = Alignment.Center
                 ) {
-
                     Text(
                         text = "Clear Canvas",
                         color = Color.Red,
@@ -296,11 +286,8 @@ fun DrawScope.drawStroke(stroke: DrawingStroke) {
     if (points.isEmpty()) {
         return
     }
-
     val path = Path().apply {
-
         moveTo(points[0].x, points[0].y)
-
         for (i in 1 until points.size) {
             lineTo(points[i].x, points[i].y)
         }
